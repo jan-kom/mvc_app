@@ -1,0 +1,41 @@
+@model List<BookCopy>
+@{
+    ViewData["Title"] = "Catalogue";
+}
+
+<h1>Catalogue</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Year</th>
+            <th>Pages</th>
+            <th>Availability</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Author?.FullName</td>
+                <td>@book.PublicationYear</td>
+                <td>@book.PageCount</td>
+                <td>
+                    @if (book.IsAvailable)
+                    {
+                        <span class="badge bg-success">Available</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Borrowed</span>
+                    }
+                </td>
+                <td><a asp-action="Details" asp-route-id="@book.Id">Details</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

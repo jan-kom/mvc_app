@@ -1,0 +1,22 @@
+@model BookCopy
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<h1>@Model.Title</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Author</dt>
+    <dd class="col-sm-9">@Model.Author?.FullName</dd>
+
+    <dt class="col-sm-3">Publication year</dt>
+    <dd class="col-sm-9">@Model.PublicationYear</dd>
+
+    <dt class="col-sm-3">Pages</dt>
+    <dd class="col-sm-9">@Model.PageCount</dd>
+
+    <dt class="col-sm-3">Availability</dt>
+    <dd class="col-sm-9">@(Model.IsAvailable ? "Available" : "Borrowed")</dd>
+</dl>
+
+<a asp-action="Index">Back to catalogue</a>
